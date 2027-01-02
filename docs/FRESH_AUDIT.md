@@ -5,22 +5,30 @@ Repository: `sadeque-lang/GestureVision-Studio`
 ## Current state
 
 - `main` protected; legacy and clean-room tracks remain isolated.
-- Beta is a platform-neutral Python core. It is not yet a Windows desktop app.
+- Beta is a platform-neutral Python core with early Windows camera/OBS adapters and an optional reaction asset catalog. It is not yet a complete Windows desktop app.
 - Legacy Stable Windows binary successfully published as [legacy-v1.0.0](https://github.com/sadeque-lang/GestureVision-Studio/releases/tag/legacy-v1.0.0).
-- Clean Beta core wheel + sdist successfully built and uploaded by [run 53299627743](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299627743).
-- Latest Beta CI [run 53299627694](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299627694): Ruff and 22 tests passed on Ubuntu and Windows.
-- Legacy publish [run 53299532220](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299532220) passed build, package, artifact download and release publication.
-- PRs #6–#20 merged. Seventeen older remote branches remain for owner-reviewed pruning; no open PRs remain before this documentation update.
-- No clean-room Windows app, Android client or product website source exists in this repository.
+- Clean Beta package workflow now uploads wheel and source archive as separate Actions artifacts, with 90-day retention. Latest package run [53303140771](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771) succeeded; [wheel artifact 18466649312](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18466649312) and [source artifact 18468400074](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18468400074) are available until 2027-04-02.
+- Final merged Beta CI [run 53303140849](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140849) passed 38 tests on both Ubuntu and Windows.
+- PR #27 added the threaded capture/output runtime; PR #28 added the calibrated 21-landmark template matcher. Both are merged to Beta.
+- Tag-based package publication is configured to publish wheel, source archive and checksum as separate Release assets.
+- Windows camera/OBS adapter CI [run 53302206794](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302206794) passed on Ubuntu and Windows.
+- Media catalog CI [run 53302364271](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302364271) passed on Ubuntu and Windows.
+- PR #22 (Windows adapters), #24 (package publication) and #25 (media assets) merged to Beta.
+- Superseded PR #23 was closed without merge after a shared pyproject conflict; the rebased PR #25 passed CI.
+- No clean-room Windows UI/EXE, Android client or product website source exists in this repository.
 
 ## What worked
 
 - Repository rename, protected main and separation of legacy and clean-room tracks.
-- Beta core tests and Ruff on Ubuntu and Windows (22 tests).
-- Clean Beta wheel and source archive build; artifact 18466421823, digest `sha256:72e0e54df3954fbe956646154c76f3ec03fe8d5ebcd61b408207d2d7d3379c62`.
+- Beta core tests and Ruff on Ubuntu and Windows; latest merged suite has 38 passing tests on each OS.
 - Legacy Windows x64 PyInstaller build, isolated Python 3.12 environment, dependency inventory and license collection.
 - Legacy package includes MIT app license, GPL/LGPL notices and texts, pyvirtualcam corresponding source and app corresponding-source archive.
 - User approved GPL-compatible publication; permanent release and checksum asset are live.
+- OpenCV DirectShow camera adapter and OBS Virtual Camera sink satisfy the frame contracts and pass CI.
+- Threaded runtime coordinates capture, bounded latest-frame buffering, optional processing and output with failure propagation.
+- Baseline custom gesture matcher supports scale/translation-normalized landmarks and deterministic template selection; no accuracy percentage is claimed.
+- Reaction asset catalog validates local paths and supported image suffixes; optional Pillow decoder preserves animation frame durations.
+- Clean Beta package workflow now uploads wheel and sdist independently rather than one combined artifact.
 
 ## What failed and why
 
@@ -30,6 +38,7 @@ Repository: `sadeque-lang/GestureVision-Studio`
 - pyvirtualcam notice initially mislabeled; corrected to GPL-2.0.
 - Initial dependency inventory included runner-global packages; clean isolated venv fixed it.
 - First reaction-module lint failed import modernization/order; fixed before latest green run.
+- Parallel media and Windows branches both touched `pyproject.toml`; media work was rebased onto the updated Beta branch to avoid a merge conflict.
 
 ## What not to repeat
 
@@ -38,12 +47,13 @@ Repository: `sadeque-lang/GestureVision-Studio`
 - Do not treat CI/package success as hardware/OBS acceptance.
 - Do not omit corresponding source or dependency notices.
 - Do not promise gesture error rates without held-out evaluation.
+- Coordinate shared-file changes when developing parallel branches.
 
 ## Next actions
 
-1. Test Legacy v1.0.0 on physical Windows hardware and OBS.
-2. Implement clean-room Windows camera capture and virtual-camera output.
-3. Connect reaction routing/scheduling to real asset loading and rendering.
-4. Implement UI, tray lifecycle, configuration persistence and image/GIF tests.
-5. Build clean-room Windows Beta only after the actual app shell and adapters exist.
+1. Connect classifier, temporal gate, reaction routing and scheduling inside the runtime transform stage.
+2. Build a compositing renderer at fixed OBS output resolution.
+3. Implement Windows UI, preview, tray lifecycle and configuration persistence.
+4. Run physical Windows camera/OBS acceptance tests.
+5. Build clean-room Windows Beta after the full desktop shell is ready.
 6. Start Android V1 after Windows pipeline stability.
