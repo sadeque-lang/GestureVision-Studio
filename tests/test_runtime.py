@@ -80,3 +80,28 @@ def test_runtime_propagates_transform_failure():
 def test_runtime_rejects_invalid_dimensions():
     with pytest.raises(ValueError, match="positive"):
         CameraPipelineRuntime(FakeSource(), FakeSink(), 0, 2, 30)
+
+
+class LifecycleTransform:
+    def __init__(self):
+        self.started = False
+        self.stopped = False
+
+    def start(self):
+        self.started = True
+
+    def __call__(self, frame):
+        return frame
+
+    def stop(self):
+        self.stopped = True
+
+
+def test_runtime_manages_transform_lifecycle():
+    source, sink = FakeSource(), FakeSink()
+    transform = LifecycleTransform()
+    runtime = CameraPipelineRuntime(source, sink, 2, 2, 30, transform=transform)
+    runtime.start()
+    assert sink.received.wait(1)
+    runtime.stop()
+    assert transform.started and transform.stopped
