@@ -5,7 +5,7 @@ from math import isfinite
 from pathlib import Path
 from typing import Any
 
-from itsgiving.core.models import HandObservation, Handedness, Landmark
+from itsgiving.core.models import Handedness, HandObservation, Landmark
 from itsgiving.core.pipeline import FramePacket
 
 
