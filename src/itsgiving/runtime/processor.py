@@ -30,14 +30,14 @@ class ReactionFrameProcessor:
         engine: GestureReactionEngine,
         assets: AssetCatalog,
         compositor: ReactionCompositor | None = None,
-        placement: OverlayPlacement = OverlayPlacement(),
+        placement: OverlayPlacement | None = None,
         loop_animations: bool = True,
     ) -> None:
         self.detector = detector
         self.engine = engine
         self.assets = assets
         self.compositor = compositor or ReactionCompositor()
-        self.placement = placement
+        self.placement = placement or OverlayPlacement()
         self.loop_animations = loop_animations
         self.detection_enabled = True
         self._active_frames: tuple[DecodedFrame, ...] = ()
