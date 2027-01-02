@@ -76,7 +76,7 @@ class CameraPipelineRuntime:
                 frame = self.source.read(timeout_ms=100)
                 if frame is not None:
                     self._buffer.publish(frame)
-        except Exception as exc:
+        except (RuntimeError, ValueError, OSError) as exc:
             self._fail(exc)
         finally:
             self._buffer.close()
@@ -92,7 +92,7 @@ class CameraPipelineRuntime:
                 output = self.transform(frame) if self.transform else frame
                 if output is not None:
                     self.sink.write(output)
-        except Exception as exc:
+        except (RuntimeError, ValueError, OSError) as exc:
             self._fail(exc)
 
     def stop(self, timeout: float = 2.0) -> None:
