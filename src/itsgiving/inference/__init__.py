@@ -1,0 +1,1 @@
+"""Optional hand-inference adapters."""
