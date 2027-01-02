@@ -44,6 +44,18 @@ class ReactionFrameProcessor:
         self._active_frames: tuple[DecodedFrame, ...] = ()
         self._active_started_ms = 0
 
+    def start(self) -> None:
+        """Start the detector when this processor is attached to the runtime."""
+        start = getattr(self.detector, "start", None)
+        if callable(start):
+            start()
+
+    def stop(self) -> None:
+        """Release detector resources after the runtime worker has stopped."""
+        stop = getattr(self.detector, "stop", None)
+        if callable(stop):
+            stop()
+
     def set_detection_enabled(self, enabled: bool) -> None:
         self.detection_enabled = bool(enabled)
         if not self.detection_enabled:
