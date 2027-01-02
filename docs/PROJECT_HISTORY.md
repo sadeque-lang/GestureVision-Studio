@@ -39,8 +39,10 @@ Build a reliable Windows gesture-controlled camera/reaction app with OBS Virtual
 - Separate package run [53302439282](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282) succeeded. Wheel artifact [18467112645](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18467112645) and source artifact [18466549060](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18466549060) are individually downloadable and retained until 2027-04-02.
 - PR #27 added a threaded capture/output coordinator with bounded buffering, optional transforms, orderly shutdown and worker-failure propagation. Its lint/test issue (broad exception catching) was fixed by narrowing the handled exception types; [merged Beta CI run 53303140849](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140849) passed 38 tests on Ubuntu and Windows.
 - PR #28 added a scale-normalized 21-landmark template classifier for custom gestures, with stable tie-breaking and confidence thresholding. It is not an accuracy guarantee; held-out evaluation remains required.
-- Final package run [53303140771](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771) succeeded. Wheel artifact [18466649312](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18466649312) and source artifact [18468400074](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18468400074) are separate downloads, retained until 2027-04-02.
-- The clean-room Windows and media branches were developed in parallel and merged into `beta`. No legacy app source or user media was copied.
+- PR #31 added an actual GIF decode test that checks frame count, RGBA output and per-frame timing. It also strengthened package verification to assert that runtime, classifier, Windows adapter and media modules are included in the wheel.
+- PR #32 corrected YAML indentation after the first expanded package workflow run failed to parse and created no jobs. The corrected workflow succeeded in [run 53303894163](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163); wheel artifact [18468341274](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163/artifacts/18468341274) and source artifact [18468565618](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163/artifacts/18468565618) are separate downloads, retained until 2027-04-02.
+- Latest merged Beta CI [run 53303894134](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894134) passed 39 tests on both Ubuntu and Windows.
+- The clean-room Windows, media, runtime and gesture branches were developed in parallel and merged into `beta`. No legacy app source or user media was copied.
 
 ## What worked
 
@@ -72,6 +74,7 @@ Build a reliable Windows gesture-controlled camera/reaction app with OBS Virtual
 - Never distribute a binary without correct license notices and corresponding source.
 - Never promise 1–5% error without held-out evaluation.
 - Avoid parallel edits to the same shared config file without synchronizing branch bases.
+- Validate workflow YAML indentation before merging changes to multiline shell scripts; the malformed package verification block caused a zero-job workflow failure and was corrected before relying on the new package build.
 
 ## Current channel policy
 
