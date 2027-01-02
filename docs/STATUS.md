@@ -9,27 +9,33 @@ Default branch: `main` (protected)
 | Area | Current state |
 |---|---|
 | Main | Governance, architecture, release policy and audit docs |
-| Beta | Clean-room platform-neutral core, tests, wheel and source distribution |
+| Beta | Clean-room core, Windows camera/OBS adapters, reaction asset catalog, tests and package workflows |
 | Legacy Stable | Windows x64 binary published as `legacy-v1.0.0` |
-| Clean-room Windows app | Not implemented |
+| Clean-room Windows UI / EXE | Not implemented |
 | Android | Not implemented |
 | Product website | Not present in this repository |
 
 ## Verified
 
 - Main protected; legacy and clean-room tracks remain isolated.
-- Beta: frame pipeline, temporal gesture gate, manual-priority reaction router, delayed scheduler.
-- Latest Beta CI [run 53299627694](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299627694): Ruff and 22 tests passed on Ubuntu and Windows.
-- Clean Beta package [run 53299627743](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299627743) succeeded; wheel and sdist artifact ID `18466421823`, SHA-256 `72e0e54df3954fbe956646154c76f3ec03fe8d5ebcd61b408207d2d7d3379c62`.
-- Legacy release [`legacy-v1.0.0`](https://github.com/sadeque-lang/GestureVision-Studio/releases/tag/legacy-v1.0.0) published successfully. It includes the Windows x64 ZIP and SHA256SUMS.
-- Legacy release workflow [run 53299532220](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299532220) succeeded. Build, packaging, artifact download and release publication passed.
+- Core pipeline includes frame contracts, bounded latest-frame buffering, temporal gesture gating, priority routing and delayed scheduling.
+- PR #22 merged: optional Windows OpenCV DirectShow camera source and OBS Virtual Camera sink. RGB24 and fixed output dimensions are validated; cleanup is idempotent.
+- PR #24 merged: clean Beta wheel and source archive now upload as separate 90-day Actions artifacts. A tag-based workflow can publish each package and checksums as separate Release assets.
+- PR #25 merged: local reaction asset catalog with path traversal protection and optional Pillow static/animated decoding that preserves per-frame duration.
+- Windows adapter CI [run 53302206794](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302206794) passed on Ubuntu and Windows.
+- Media catalog CI [run 53302364271](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302364271) passed on Ubuntu and Windows.
+- Latest merged Beta CI [run 53302439302](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439302): **29 tests passed on Ubuntu and Windows**.
+- Latest package run [53302439282](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282) succeeded and uploaded separate artifacts (available until 2027-04-02): [Wheel artifact 18467112645](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18467112645) and [Source artifact 18466549060](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18466549060).
+- Legacy release [`legacy-v1.0.0`](https://github.com/sadeque-lang/GestureVision-Studio/releases/tag/legacy-v1.0.0) remains published with the Windows x64 ZIP and SHA256SUMS.
+- Legacy release workflow [run 53299532220](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299532220) succeeded.
 
 ## Still outstanding
 
-- Physical Windows acceptance of Legacy EXE: webcam, inference, tray, OBS.
-- Clean-room Windows UI, capture, OBS adapter, tray, renderer and EXE.
+- Physical Windows acceptance of Legacy EXE and clean-room camera/OBS adapters.
+- Clean-room Windows UI, preview/renderer, tray lifecycle, configuration persistence and EXE.
+- Runtime integration of gesture recognition, reaction routing, asset loading and output frames.
 - Android client/APK.
-- Held-out gesture accuracy and performance benchmarks.
+- Held-out gesture accuracy and latency benchmarks.
 - Product website source/deployment.
 - Review and prune 17 obsolete remote topic branches.
 
@@ -41,12 +47,14 @@ Default branch: `main` (protected)
 - A successful build/release is not physical hardware acceptance.
 - Keep legacy source separate from clean-room implementation.
 - Never claim a numerical gesture error rate without held-out evaluation.
+- Keep Pillow and Windows capture/output dependencies optional; the portable core remains dependency-light.
+- The clean-room OBS adapter uses pyvirtualcam (GPL-2.0); any distributed binary bundling it must satisfy its license and corresponding-source requirements.
 
 ## Next actions
 
-1. Test Legacy release on physical Windows hardware and OBS.
-2. Implement clean-room Windows camera capture and OBS output against the frame contracts.
-3. Connect reaction scheduling to asset loading and rendering.
-4. Add UI, tray lifecycle, configuration persistence and format/GIF tests.
-5. Evaluate gesture accuracy and latency on held-out recordings.
+1. Add a capture/processing/output lifecycle coordinator with bounded queues, cancellation and fault propagation.
+2. Integrate hand inference and temporal gate with the camera source.
+3. Connect reaction routing/scheduling to the local asset catalog and frame renderer.
+4. Add UI, tray lifecycle, configuration persistence and image/GIF playback tests.
+5. Build clean-room Windows Beta only after end-to-end app shell and hardware acceptance.
 6. Start Android V1 after Windows pipeline stability.
