@@ -24,7 +24,8 @@ Default branch: `main` (protected)
 - PR #25 merged: local reaction asset catalog with path traversal protection and optional Pillow static/animated decoding that preserves per-frame duration.
 - Windows adapter CI [run 53302206794](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302206794) passed on Ubuntu and Windows.
 - Media catalog CI [run 53302364271](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302364271) passed on Ubuntu and Windows.
-- Clean Beta packaging [run 53302396490](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302396490) is building the separately published wheel and source artifacts; verify artifact upload completion before treating the new artifacts as available.
+- Latest merged Beta CI [run 53302439302](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439302): **29 tests passed on Ubuntu and Windows**.
+- Latest package run [53302439282](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282) succeeded and uploaded separate artifacts (available until 2027-04-02): [Wheel artifact 18467112645](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18467112645) and [Source artifact 18466549060](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18466549060).
 - Legacy release [`legacy-v1.0.0`](https://github.com/sadeque-lang/GestureVision-Studio/releases/tag/legacy-v1.0.0) remains published with the Windows x64 ZIP and SHA256SUMS.
 - Legacy release workflow [run 53299532220](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299532220) succeeded.
 
