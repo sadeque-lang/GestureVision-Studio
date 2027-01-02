@@ -30,29 +30,39 @@ Build a reliable Windows gesture-controlled camera/reaction app with OBS Virtual
 - Re-audited branches, workflows, source archives, dependencies and package contents.
 - Fixed legacy source scanning, frozen EXE preflight, dependency license notices and isolated build inventory.
 - Added immutable `FramePacket`, source/sink protocols, bounded latest-frame buffer, temporal gesture gate, priority reaction router and delayed scheduler.
-- Added validation and regression tests. Latest [CI run 53299627694](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299627694) passed Ruff and 22 tests on Ubuntu and Windows.
-- Added [Clean Beta package workflow](https://github.com/sadeque-lang/GestureVision-Studio/actions/workflows/clean-beta-package.yml). [Run 53299627743](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299627743) passed cross-platform verification and built wheel + sdist. Artifact 18466421823; SHA-256 `72e0e54df3954fbe956646154c76f3ec03fe8d5ebcd61b408207d2d7d3379c62`.
-- User approved publication with GPL-2.0 pyvirtualcam and LGPL-3.0 pystray obligations. Legacy workflow [run 53299532220](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299532220) completed successfully and published [legacy-v1.0.0](https://github.com/sadeque-lang/GestureVision-Studio/releases/tag/legacy-v1.0.0), with Windows x64 ZIP and checksum.
-- Legacy app source retains MIT notice; combined binary includes GPL/LGPL notices, license texts and corresponding source.
-- Main remains protected. PRs #6–#20 merged. Seventeen obsolete remote topic branches remain for owner-reviewed pruning.
+- Added validation and regression tests. [CI run 53299627694](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299627694) passed Ruff and 22 tests on Ubuntu and Windows.
+- Legacy workflow [run 53299532220](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299532220) completed and published [legacy-v1.0.0](https://github.com/sadeque-lang/GestureVision-Studio/releases/tag/legacy-v1.0.0), with Windows x64 ZIP and checksum.
+- PR #22 added a lazy OpenCV DirectShow camera source and OBS Virtual Camera sink. It emits monotonic-timestamped RGB24 packets, validates fixed output dimensions and closes resources idempotently. [CI run 53302206794](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302206794) passed on Ubuntu and Windows.
+- PR #24 changed clean Beta package publishing so the wheel and source archive upload as separate Actions artifacts with 90-day retention; added tag-triggered publication of separate wheel, source and checksum Release assets.
+- PR #25 added a user-local asset catalog with path traversal protection and optional Pillow decoding for static and animated formats, retaining frame durations. [CI run 53302364271](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302364271) passed on Ubuntu and Windows.
+- Final merged Beta CI [run 53302439302](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439302) passed **29 tests on both Ubuntu and Windows**.
+- Separate package run [53302439282](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282) succeeded. Wheel artifact [18467112645](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18467112645) and source artifact [18466549060](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18466549060) are individually downloadable and retained until 2027-04-02.
+- PR #27 added a threaded capture/output coordinator with bounded buffering, optional transforms, orderly shutdown and worker-failure propagation. Its lint/test issue (broad exception catching) was fixed by narrowing the handled exception types; [merged Beta CI run 53303140849](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140849) passed 38 tests on Ubuntu and Windows.
+- PR #28 added a scale-normalized 21-landmark template classifier for custom gestures, with stable tie-breaking and confidence thresholding. It is not an accuracy guarantee; held-out evaluation remains required.
+- Final package run [53303140771](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771) succeeded. Wheel artifact [18466649312](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18466649312) and source artifact [18468400074](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18468400074) are separate downloads, retained until 2027-04-02.
+- The clean-room Windows and media branches were developed in parallel and merged into `beta`. No legacy app source or user media was copied.
 
 ## What worked
 
 - Protected main and separation of legacy / clean-room tracks.
-- Cross-platform lint and tests; 22 tests pass.
-- Clean Beta wheel and source distribution build and artifact upload.
+- Cross-platform lint and tests; the latest merged Beta suite passes 38 tests on Ubuntu and Windows.
+- Clean Beta wheel and source distribution build.
 - Legacy Windows x64 PyInstaller build and gated release publication.
 - Dependency inventory, license texts and corresponding-source archive included in Legacy release.
-- Frame pipeline, stale-frame dropping, priority routing and delayed scheduling covered by deterministic tests.
+- Windows camera and OBS adapter contracts are implemented and covered by CI.
+- A threaded capture-to-output runtime now connects the adapters through a bounded latest-frame buffer.
+- A custom gesture template classifier now extracts normalized 21-landmark features and matches calibrated templates.
+- Asset catalog validates local paths and supported image formats; optional decoder preserves animation timing.
+- Package workflow separates wheel and source downloads rather than bundling them into one Actions artifact.
 
 ## What failed and why
 
 - Initial post-PyInstaller scanner rejected dependency-bundled resources; fixed by scanning source inputs before bundling.
 - Release publish initially lacked a local checkout; checkout of exact triggering commit added.
-- Frozen EXE preflight assumed `sys.executable` was Python; fixed to skip subprocess preflight when frozen.
+- Frozen EXE preflight assumed `sys.executable` was Python; frozen mode now skips subprocess preflight.
 - Original notice mislabeled pyvirtualcam; corrected to GPL-2.0.
 - First dependency inventory included runner-global packages; isolated build venv fixed it.
-- First reaction module CI failed Ruff import modernization/order; imports fixed and latest CI passed.
+- Parallel PRs both changed `pyproject.toml`; the media branch was recreated from the updated Beta branch to avoid merge conflict. The superseded PR #23 was closed without merge; rebased PR #25 passed CI and merged.
 
 ## What not to repeat
 
@@ -61,6 +71,7 @@ Build a reliable Windows gesture-controlled camera/reaction app with OBS Virtual
 - Never treat CI success as hardware/OBS acceptance.
 - Never distribute a binary without correct license notices and corresponding source.
 - Never promise 1–5% error without held-out evaluation.
+- Avoid parallel edits to the same shared config file without synchronizing branch bases.
 
 ## Current channel policy
 
@@ -69,3 +80,4 @@ Build a reliable Windows gesture-controlled camera/reaction app with OBS Virtual
 - `legacy-stable`: one-time original app preservation/build.
 - Stable promotion requires explicit approval of an exact tested Beta tag.
 - Legacy v1.0.0 is published; target-PC validation is still required.
+- The clean Beta core package is not a Windows EXE or complete desktop app.
