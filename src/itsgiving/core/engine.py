@@ -5,7 +5,7 @@ from collections.abc import Iterable
 
 from itsgiving.core.gating import GestureGate
 from itsgiving.core.gestures import LandmarkTemplateClassifier
-from itsgiving.core.models import GestureCandidate, GestureEvent, HandObservation, Handedness
+from itsgiving.core.models import GestureCandidate, GestureEvent, Handedness, HandObservation
 from itsgiving.core.reactions import (
     ReactionBinding,
     ReactionRouter,
