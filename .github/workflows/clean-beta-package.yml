@@ -69,9 +69,12 @@ jobs:
               assert any(name.endswith("core/pipeline.py") for name in names)
               assert any(name.endswith("core/reactions.py") for name in names)
               assert any(name.endswith("core/gestures.py") for name in names)
+              assert any(name.endswith("core/engine.py") for name in names)
               assert any(name.endswith("platforms/windows/camera.py") for name in names)
               assert any(name.endswith("platforms/windows/obs_sink.py") for name in names)
               assert any(name.endswith("runtime/pipeline.py") for name in names)
+              assert any(name.endswith("runtime/processor.py") for name in names)
+              assert any(name.endswith("media/compositor.py") for name in names)
               assert any(name.endswith("media/assets.py") for name in names)
           with tarfile.open(sdists[0], "r:gz") as archive:
               names = archive.getnames()
