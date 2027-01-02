@@ -29,13 +29,3 @@ def test_catalog_register_get_and_remove(tmp_path: Path):
     assert catalog.get("wave") == asset
     assert catalog.remove("wave")
     assert not catalog.remove("wave")
-
-
-def test_load_requires_optional_pillow(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    from itsgiving.media import assets
-
-    (tmp_path / "wave.png").write_bytes(b"placeholder")
-    catalog = AssetCatalog(tmp_path)
-    catalog.register("wave", "wave.png")
-    # The actual decode path is exercised in the media-extra CI job.
-    assert catalog.get("wave") is not None
