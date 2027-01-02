@@ -40,7 +40,7 @@ class CameraPipelineRuntime:
             return self._started and not self._stop.is_set()
 
     @property
-    def failure(self) -> BaseException | None:
+    def failure(self) -> Exception | None:
         with self._lock:
             return self._failure
 
@@ -54,7 +54,7 @@ class CameraPipelineRuntime:
             self.source.start()
             try:
                 self.sink.start(self.width, self.height, self.fps)
-            except BaseException:
+            except Exception:
                 self.source.stop()
                 raise
             self._started = True
@@ -63,7 +63,7 @@ class CameraPipelineRuntime:
             self._output_thread.start()
             self._capture_thread.start()
 
-    def _fail(self, error: BaseException) -> None:
+    def _fail(self, error: Exception) -> None:
         with self._lock:
             if self._failure is None:
                 self._failure = error
@@ -76,7 +76,7 @@ class CameraPipelineRuntime:
                 frame = self.source.read(timeout_ms=100)
                 if frame is not None:
                     self._buffer.publish(frame)
-        except BaseException as exc:
+        except Exception as exc:
             self._fail(exc)
         finally:
             self._buffer.close()
@@ -92,7 +92,7 @@ class CameraPipelineRuntime:
                 output = self.transform(frame) if self.transform else frame
                 if output is not None:
                     self.sink.write(output)
-        except BaseException as exc:
+        except Exception as exc:
             self._fail(exc)
 
     def stop(self, timeout: float = 2.0) -> None:
