@@ -8,10 +8,11 @@
 - Current deliverable is the platform-neutral Python core plus early camera/output and asset adapters; it is not yet a complete Windows desktop application.
 - [Clean Beta package workflow](https://github.com/sadeque-lang/GestureVision-Studio/actions/workflows/clean-beta-package.yml) verifies on Ubuntu and Windows, then builds wheel and source archive.
 - Wheel and source archive are uploaded as separate Actions artifacts named `GestureVision-Clean-Beta-Wheel` and `GestureVision-Clean-Beta-Source`, with 90-day retention.
-- Latest package run [53302439282](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282) succeeded: [Wheel artifact](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18467112645) and [Source artifact](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18466549060), both retained until 2027-04-02.
+- Latest package run [53303140771](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771) succeeded: [Wheel artifact](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18466649312) and [Source artifact](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18468400074), both retained until 2027-04-02.
+- Latest CI [run 53303140849](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140849) passed 38 tests on Ubuntu and Windows.
 - [Tag publication workflow](https://github.com/sadeque-lang/GestureVision-Studio/actions/workflows/publish-clean-beta.yml) is configured for `clean-beta-v*` tags. It publishes the wheel, source archive and `SHA256SUMS.txt` as separate GitHub Release assets after cross-platform tests pass.
 - Latest pre-separation package run: [run 53299627743](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299627743), artifact ID `18466421823`.
-- Current Beta includes a Windows camera source and OBS virtual-camera sink, plus an optional local reaction asset catalog and animated image decoder.
+- Current Beta includes a Windows camera source, OBS virtual-camera sink, threaded capture/output coordinator, optional local reaction asset catalog and animated image decoder, and a baseline calibrated gesture template matcher.
 - Tags use `vX.Y.Z-beta.N`.
 
 ### Stable
