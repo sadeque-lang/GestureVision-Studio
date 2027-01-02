@@ -7,7 +7,8 @@ Repository: `sadeque-lang/GestureVision-Studio`
 - `main` protected; legacy and clean-room tracks remain isolated.
 - Beta is a platform-neutral Python core with early Windows camera/OBS adapters and an optional reaction asset catalog. It is not yet a complete Windows desktop app.
 - Legacy Stable Windows binary successfully published as [legacy-v1.0.0](https://github.com/sadeque-lang/GestureVision-Studio/releases/tag/legacy-v1.0.0).
-- Clean Beta package workflow now uploads wheel and source archive as separate Actions artifacts, with 90-day retention. The package workflow after PR #24 is [run 53302396490](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302396490); verify its final artifact upload result before distributing links.
+- Clean Beta package workflow now uploads wheel and source archive as separate Actions artifacts, with 90-day retention. Latest package run [53302439282](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282) succeeded; [wheel artifact 18467112645](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18467112645) and [source artifact 18466549060](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18466549060) are available until 2027-04-02.
+- Final merged Beta CI [run 53302439302](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439302) passed 29 tests on both Ubuntu and Windows.
 - Tag-based package publication is configured to publish wheel, source archive and checksum as separate Release assets.
 - Windows camera/OBS adapter CI [run 53302206794](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302206794) passed on Ubuntu and Windows.
 - Media catalog CI [run 53302364271](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302364271) passed on Ubuntu and Windows.
@@ -18,7 +19,7 @@ Repository: `sadeque-lang/GestureVision-Studio`
 ## What worked
 
 - Repository rename, protected main and separation of legacy and clean-room tracks.
-- Beta core tests and Ruff on Ubuntu and Windows (22 tests in the initial core suite).
+- Beta core tests and Ruff on Ubuntu and Windows; latest merged suite has 29 passing tests on each OS.
 - Legacy Windows x64 PyInstaller build, isolated Python 3.12 environment, dependency inventory and license collection.
 - Legacy package includes MIT app license, GPL/LGPL notices and texts, pyvirtualcam corresponding source and app corresponding-source archive.
 - User approved GPL-compatible publication; permanent release and checksum asset are live.
