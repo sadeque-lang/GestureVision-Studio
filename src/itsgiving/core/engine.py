@@ -31,6 +31,12 @@ class GestureReactionEngine:
         minimum_confidence: float = 0.70,
         cooldown_ms: int = 700,
     ) -> None:
+        if required_frames < 1:
+            raise ValueError("required_frames must be at least 1")
+        if not 0.0 <= minimum_confidence <= 1.0:
+            raise ValueError("minimum_confidence must be between 0 and 1")
+        if cooldown_ms < 0:
+            raise ValueError("cooldown_ms cannot be negative")
         self.classifier = classifier
         self.router = ReactionRouter(bindings)
         self.scheduler = scheduler or ReactionScheduler()
