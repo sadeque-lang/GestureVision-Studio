@@ -22,11 +22,13 @@ Default branch: `main` (protected)
 - PR #22 merged: optional Windows OpenCV DirectShow camera source and OBS Virtual Camera sink. RGB24 and fixed output dimensions are validated; cleanup is idempotent.
 - PR #24 merged: clean Beta wheel and source archive now upload as separate 90-day Actions artifacts. A tag-based workflow can publish each package and checksums as separate Release assets.
 - PR #25 merged: local reaction asset catalog with path traversal protection and optional Pillow static/animated decoding that preserves per-frame duration.
+- PR #31 merged: CI now exercises actual GIF decoding and frame-duration preservation; package verification asserts the Windows adapters, runtime, gesture classifier and media catalog are present in the wheel.
+- PR #32 fixed a YAML indentation error in the expanded package verification workflow; the corrected workflow now builds and verifies successfully.
 - Windows adapter CI [run 53302206794](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302206794) passed on Ubuntu and Windows.
 - PR #27 merged: threaded capture-to-output runtime with bounded latest-frame buffering, optional frame transform, lifecycle handling and worker-failure propagation.
 - PR #28 merged: scale-normalized 21-landmark custom gesture template matcher with deterministic tie-breaking; it is a baseline, not an accuracy guarantee.
-- Latest merged Beta CI [run 53303140849](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140849): **38 tests passed on Ubuntu and Windows**.
-- Latest package run [53303140771](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771) succeeded and uploaded separate artifacts (available until 2027-04-02): [Wheel artifact 18466649312](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18466649312) and [Source artifact 18468400074](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18468400074).
+- Latest merged Beta CI [run 53303894134](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894134): **39 tests passed on Ubuntu and Windows**.
+- Latest package run [53303894163](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163) succeeded with wheel-content verification and separate artifacts (available until 2027-04-02): [Wheel artifact 18468341274](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163/artifacts/18468341274) and [Source artifact 18468565618](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163/artifacts/18468565618).
 - Legacy release [`legacy-v1.0.0`](https://github.com/sadeque-lang/GestureVision-Studio/releases/tag/legacy-v1.0.0) remains published with the Windows x64 ZIP and SHA256SUMS.
 - Legacy release workflow [run 53299532220](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299532220) succeeded.
 
