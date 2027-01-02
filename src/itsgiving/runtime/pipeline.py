@@ -52,10 +52,19 @@ class CameraPipelineRuntime:
             self._buffer = LatestFrameBuffer()
             self._failure = None
             self.source.start()
+            sink_started = False
             try:
                 self.sink.start(self.width, self.height, self.fps)
+                sink_started = True
+                transform_start = getattr(self.transform, "start", None)
+                if callable(transform_start):
+                    transform_start()
             except Exception:
-                self.source.stop()
+                try:
+                    if sink_started:
+                        self.sink.stop()
+                finally:
+                    self.source.stop()
                 raise
             self._started = True
             self._capture_thread = Thread(target=self._capture_loop, name="gesturevision-capture", daemon=True)
