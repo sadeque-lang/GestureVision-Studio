@@ -13,7 +13,7 @@
 - [Tag publication workflow](https://github.com/sadeque-lang/GestureVision-Studio/actions/workflows/publish-clean-beta.yml) is configured for `clean-beta-v*` tags. It publishes the wheel, source archive and `SHA256SUMS.txt` as separate GitHub Release assets after cross-platform tests pass.
 - Latest pre-separation package run: [run 53299627743](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299627743), artifact ID `18466421823`.
 - Current Beta includes a Windows camera source, OBS virtual-camera sink, threaded capture/output coordinator, optional local reaction asset catalog and animated image decoder, and a baseline calibrated gesture template matcher.
-- Tags use `vX.Y.Z-beta.N`.
+- Clean Beta package publication tags use `clean-beta-vX.Y.Z` (for example, `clean-beta-v0.1.0`). The tag-triggered workflow has been configured; no clean Beta public Release tag has been issued yet.
 
 ### Stable
 
