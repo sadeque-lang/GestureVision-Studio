@@ -9,7 +9,7 @@ Default branch: `main` (protected)
 | Area | Current state |
 |---|---|
 | Main | Governance, architecture, release policy and audit docs |
-| Beta | Clean-room core, Windows camera/OBS adapters, threaded runtime, reaction assets, custom gesture templates and package workflows |
+| Beta | Clean-room core, Windows camera/OBS adapters, runtime, gesture reaction engine, asset compositor, frame processor and package workflows |
 | Legacy Stable | Windows x64 binary published as `legacy-v1.0.0` |
 | Clean-room Windows UI / EXE | Not implemented |
 | Android | Not implemented |
@@ -27,8 +27,12 @@ Default branch: `main` (protected)
 - Windows adapter CI [run 53302206794](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302206794) passed on Ubuntu and Windows.
 - PR #27 merged: threaded capture-to-output runtime with bounded latest-frame buffering, optional frame transform, lifecycle handling and worker-failure propagation.
 - PR #28 merged: scale-normalized 21-landmark custom gesture template matcher with deterministic tie-breaking; it is a baseline, not an accuracy guarantee.
-- Latest merged Beta CI [run 53303894134](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894134): **39 tests passed on Ubuntu and Windows**.
-- Latest package run [53303894163](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163) succeeded with wheel-content verification and separate artifacts (available until 2027-04-02): [Wheel artifact 18468341274](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163/artifacts/18468341274) and [Source artifact 18468565618](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163/artifacts/18468565618).
+- PR #34 merged: per-hand temporal gates, custom gesture classification, manual-priority routing and delayed reaction scheduling are connected in a gesture reaction engine.
+- PR #35 merged: Pillow-backed RGBA compositor supports normalized placement, scaling and opacity over fixed-size RGB24 frames.
+- PR #36 merged: end-to-end frame processor connects an injected hand detector, reaction engine, local assets, GIF playback and compositor; detection can be disabled without stopping camera/output.
+- PR #37 merged: wheel-content verification now checks engine, compositor and processor modules are packaged.
+- Latest merged Beta CI [run 53305166270](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53305166270): **52 tests passed on Ubuntu and Windows**.
+- Latest package run [53305166275](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53305166275) succeeded with expanded wheel-content verification and separate artifacts (available until 2027-04-02): [Wheel artifact 18468453992](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53305166275/artifacts/18468453992) and [Source artifact 18468802457](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53305166275/artifacts/18468802457).
 - Legacy release [`legacy-v1.0.0`](https://github.com/sadeque-lang/GestureVision-Studio/releases/tag/legacy-v1.0.0) remains published with the Windows x64 ZIP and SHA256SUMS.
 - Legacy release workflow [run 53299532220](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299532220) succeeded.
 
