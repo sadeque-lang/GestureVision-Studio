@@ -109,5 +109,6 @@ def test_processor_advances_animated_reaction_using_frame_durations(tmp_path: Pa
 def test_processor_reset_clears_active_overlay(tmp_path: Path):
     processor, _ = processor_for(tmp_path)
     assert pixel(processor(camera_frame(100)), 7, 1)[0] > 240
+    processor.set_detection_enabled(False)
     processor.reset()
     assert pixel(processor(camera_frame(101)), 7, 1) == (0, 0, 0)
