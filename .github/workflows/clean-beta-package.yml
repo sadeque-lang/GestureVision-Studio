@@ -73,10 +73,17 @@ jobs:
               assert any(name.endswith("tests/test_reactions.py") for name in names)
           print("Wheel and sdist contents verified.")
           PY
-      - name: Upload clean Beta core distributions
+      - name: Upload wheel as an independent package
         uses: actions/upload-artifact@v6
         with:
-          name: GestureVision-Clean-Beta-Core-Python312
-          path: dist/*
+          name: GestureVision-Clean-Beta-Wheel
+          path: dist/*.whl
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
+      - name: Upload source archive as an independent package
+        uses: actions/upload-artifact@v6
+        with:
+          name: GestureVision-Clean-Beta-Source
+          path: dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 90
