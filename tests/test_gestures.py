@@ -1,7 +1,7 @@
 import pytest
 
-from itsgiving.core.models import HandObservation, Landmark
 from itsgiving.core.gestures import LandmarkTemplateClassifier, extract_hand_features
+from itsgiving.core.models import HandObservation, Landmark
 
 
 def observation(points=None, timestamp=100, track_id="hand-1"):
