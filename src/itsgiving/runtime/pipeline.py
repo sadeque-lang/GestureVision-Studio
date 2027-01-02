@@ -32,7 +32,7 @@ class CameraPipelineRuntime:
         self._capture_thread: Thread | None = None
         self._output_thread: Thread | None = None
         self._started = False
-        self._failure: BaseException | None = None
+        self._failure: Exception | None = None
 
     @property
     def running(self) -> bool:
