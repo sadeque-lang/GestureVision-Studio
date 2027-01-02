@@ -1,7 +1,8 @@
 """End-to-end inference, reaction scheduling and frame compositing stage."""
 from __future__ import annotations
 
-from collections.abc import Iterable, Protocol
+from collections.abc import Iterable
+from typing import Protocol
 
 from itsgiving.core.engine import GestureReactionEngine
 from itsgiving.core.models import HandObservation
