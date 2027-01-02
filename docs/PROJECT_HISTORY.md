@@ -37,16 +37,21 @@ Build a reliable Windows gesture-controlled camera/reaction app with OBS Virtual
 - PR #25 added a user-local asset catalog with path traversal protection and optional Pillow decoding for static and animated formats, retaining frame durations. [CI run 53302364271](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302364271) passed on Ubuntu and Windows.
 - Final merged Beta CI [run 53302439302](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439302) passed **29 tests on both Ubuntu and Windows**.
 - Separate package run [53302439282](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282) succeeded. Wheel artifact [18467112645](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18467112645) and source artifact [18466549060](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18466549060) are individually downloadable and retained until 2027-04-02.
+- PR #27 added a threaded capture/output coordinator with bounded buffering, optional transforms, orderly shutdown and worker-failure propagation. Its lint/test issue (broad exception catching) was fixed by narrowing the handled exception types; [merged Beta CI run 53303140849](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140849) passed 38 tests on Ubuntu and Windows.
+- PR #28 added a scale-normalized 21-landmark template classifier for custom gestures, with stable tie-breaking and confidence thresholding. It is not an accuracy guarantee; held-out evaluation remains required.
+- Final package run [53303140771](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771) succeeded. Wheel artifact [18466649312](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18466649312) and source artifact [18468400074](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18468400074) are separate downloads, retained until 2027-04-02.
 - The clean-room Windows and media branches were developed in parallel and merged into `beta`. No legacy app source or user media was copied.
 
 ## What worked
 
 - Protected main and separation of legacy / clean-room tracks.
-- Cross-platform lint and tests; original core suite passed 22 tests.
+- Cross-platform lint and tests; the latest merged Beta suite passes 38 tests on Ubuntu and Windows.
 - Clean Beta wheel and source distribution build.
 - Legacy Windows x64 PyInstaller build and gated release publication.
 - Dependency inventory, license texts and corresponding-source archive included in Legacy release.
-- Windows camera and OBS adapter contracts are now implemented and covered by CI.
+- Windows camera and OBS adapter contracts are implemented and covered by CI.
+- A threaded capture-to-output runtime now connects the adapters through a bounded latest-frame buffer.
+- A custom gesture template classifier now extracts normalized 21-landmark features and matches calibrated templates.
 - Asset catalog validates local paths and supported image formats; optional decoder preserves animation timing.
 - Package workflow separates wheel and source downloads rather than bundling them into one Actions artifact.
 
