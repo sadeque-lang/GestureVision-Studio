@@ -14,6 +14,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest>=8.3,<9", "ruff>=0.9,<1"]
 media = ["Pillow>=10.4,<12"]
+windows = ["opencv-python-headless>=4.10,<5", "pyvirtualcam==0.15.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
