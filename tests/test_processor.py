@@ -5,8 +5,8 @@ from PIL import Image
 from itsgiving.core.engine import GestureReactionEngine
 from itsgiving.core.gestures import LandmarkTemplateClassifier
 from itsgiving.core.models import HandObservation, Landmark
-from itsgiving.core.reactions import ReactionBinding, ReactionScheduler
 from itsgiving.core.pipeline import FramePacket
+from itsgiving.core.reactions import ReactionBinding, ReactionScheduler
 from itsgiving.media.assets import AssetCatalog
 from itsgiving.runtime.processor import ReactionFrameProcessor
 
