@@ -112,12 +112,17 @@ class CameraPipelineRuntime:
                 if thread.is_alive():
                     raise TimeoutError(f"Pipeline worker did not stop: {thread.name}")
         try:
-            self.sink.stop()
+            transform_stop = getattr(self.transform, "stop", None)
+            if callable(transform_stop):
+                transform_stop()
         finally:
-            with self._lock:
-                self._started = False
-                self._capture_thread = None
-                self._output_thread = None
+            try:
+                self.sink.stop()
+            finally:
+                with self._lock:
+                    self._started = False
+                    self._capture_thread = None
+                    self._output_thread = None
         if self.failure is not None:
             raise RuntimeError("Camera pipeline worker failed") from self.failure
 
