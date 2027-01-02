@@ -9,7 +9,7 @@ Default branch: `main` (protected)
 | Area | Current state |
 |---|---|
 | Main | Governance, architecture, release policy and audit docs |
-| Beta | Clean-room core, Windows camera/OBS adapters, reaction asset catalog, tests and package workflows |
+| Beta | Clean-room core, Windows camera/OBS adapters, threaded runtime, reaction assets, custom gesture templates and package workflows |
 | Legacy Stable | Windows x64 binary published as `legacy-v1.0.0` |
 | Clean-room Windows UI / EXE | Not implemented |
 | Android | Not implemented |
@@ -23,9 +23,10 @@ Default branch: `main` (protected)
 - PR #24 merged: clean Beta wheel and source archive now upload as separate 90-day Actions artifacts. A tag-based workflow can publish each package and checksums as separate Release assets.
 - PR #25 merged: local reaction asset catalog with path traversal protection and optional Pillow static/animated decoding that preserves per-frame duration.
 - Windows adapter CI [run 53302206794](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302206794) passed on Ubuntu and Windows.
-- Media catalog CI [run 53302364271](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302364271) passed on Ubuntu and Windows.
-- Latest merged Beta CI [run 53302439302](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439302): **29 tests passed on Ubuntu and Windows**.
-- Latest package run [53302439282](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282) succeeded and uploaded separate artifacts (available until 2027-04-02): [Wheel artifact 18467112645](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18467112645) and [Source artifact 18466549060](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18466549060).
+- PR #27 merged: threaded capture-to-output runtime with bounded latest-frame buffering, optional frame transform, lifecycle handling and worker-failure propagation.
+- PR #28 merged: scale-normalized 21-landmark custom gesture template matcher with deterministic tie-breaking; it is a baseline, not an accuracy guarantee.
+- Latest merged Beta CI [run 53303140849](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140849): **38 tests passed on Ubuntu and Windows**.
+- Latest package run [53303140771](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771) succeeded and uploaded separate artifacts (available until 2027-04-02): [Wheel artifact 18466649312](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18466649312) and [Source artifact 18468400074](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303140771/artifacts/18468400074).
 - Legacy release [`legacy-v1.0.0`](https://github.com/sadeque-lang/GestureVision-Studio/releases/tag/legacy-v1.0.0) remains published with the Windows x64 ZIP and SHA256SUMS.
 - Legacy release workflow [run 53299532220](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299532220) succeeded.
 
@@ -52,9 +53,9 @@ Default branch: `main` (protected)
 
 ## Next actions
 
-1. Add a capture/processing/output lifecycle coordinator with bounded queues, cancellation and fault propagation.
-2. Integrate hand inference and temporal gate with the camera source.
-3. Connect reaction routing/scheduling to the local asset catalog and frame renderer.
-4. Add UI, tray lifecycle, configuration persistence and image/GIF playback tests.
+1. Integrate the custom template classifier and temporal gate into the runtime's processing stage.
+2. Add a frame renderer that composites scheduled assets at the fixed OBS output resolution.
+3. Implement the Windows UI, preview, tray lifecycle and configuration persistence.
+4. Add end-to-end camera/OBS tests on physical Windows hardware.
 5. Build clean-room Windows Beta only after end-to-end app shell and hardware acceptance.
 6. Start Android V1 after Windows pipeline stability.
