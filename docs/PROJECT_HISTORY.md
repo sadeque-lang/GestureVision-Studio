@@ -35,6 +35,8 @@ Build a reliable Windows gesture-controlled camera/reaction app with OBS Virtual
 - PR #22 added a lazy OpenCV DirectShow camera source and OBS Virtual Camera sink. It emits monotonic-timestamped RGB24 packets, validates fixed output dimensions and closes resources idempotently. [CI run 53302206794](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302206794) passed on Ubuntu and Windows.
 - PR #24 changed clean Beta package publishing so the wheel and source archive upload as separate Actions artifacts with 90-day retention; added tag-triggered publication of separate wheel, source and checksum Release assets.
 - PR #25 added a user-local asset catalog with path traversal protection and optional Pillow decoding for static and animated formats, retaining frame durations. [CI run 53302364271](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302364271) passed on Ubuntu and Windows.
+- Final merged Beta CI [run 53302439302](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439302) passed **29 tests on both Ubuntu and Windows**.
+- Separate package run [53302439282](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282) succeeded. Wheel artifact [18467112645](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18467112645) and source artifact [18466549060](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53302439282/artifacts/18466549060) are individually downloadable and retained until 2027-04-02.
 - The clean-room Windows and media branches were developed in parallel and merged into `beta`. No legacy app source or user media was copied.
 
 ## What worked
