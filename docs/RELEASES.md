@@ -5,9 +5,12 @@
 ### Beta
 
 - Branch: `beta`; active implementation and test channel.
-- Current deliverable is the platform-neutral Python core, not a Windows desktop application.
+- Current deliverable is the platform-neutral Python core plus early camera/output and asset adapters; it is not yet a complete Windows desktop application.
 - [Clean Beta package workflow](https://github.com/sadeque-lang/GestureVision-Studio/actions/workflows/clean-beta-package.yml) verifies on Ubuntu and Windows, then builds wheel and source archive.
-- Latest successful package: [run 53299627743](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299627743), artifact ID `18466421823`.
+- Wheel and source archive are uploaded as separate Actions artifacts named `GestureVision-Clean-Beta-Wheel` and `GestureVision-Clean-Beta-Source`, with 90-day retention.
+- [Tag publication workflow](https://github.com/sadeque-lang/GestureVision-Studio/actions/workflows/publish-clean-beta.yml) is configured for `clean-beta-v*` tags. It publishes the wheel, source archive and `SHA256SUMS.txt` as separate GitHub Release assets after cross-platform tests pass.
+- Latest pre-separation package run: [run 53299627743](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53299627743), artifact ID `18466421823`.
+- Current Beta includes a Windows camera source and OBS virtual-camera sink, plus an optional local reaction asset catalog and animated image decoder.
 - Tags use `vX.Y.Z-beta.N`.
 
 ### Stable
@@ -33,4 +36,5 @@
 - No user reaction media, personal calibration data, local virtualenv or bundled model weights.
 - The app downloads MediaPipe task models at first launch; model terms are separate from package licensing.
 - Target-PC webcam, tray, inference and OBS behavior still require physical validation.
+- The clean-room OBS adapter uses pyvirtualcam (GPL-2.0). Any distributed binary bundling it must satisfy its license and corresponding-source requirements.
 - Build permissions are read-only; only the gated publish job gets `contents: write`.
