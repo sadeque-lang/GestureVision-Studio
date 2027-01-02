@@ -112,3 +112,25 @@ def test_processor_reset_clears_active_overlay(tmp_path: Path):
     processor.set_detection_enabled(False)
     processor.reset()
     assert pixel(processor(camera_frame(101)), 7, 1) == (0, 0, 0)
+
+
+class LifecycleDetector(FakeDetector):
+    def __init__(self, observations):
+        super().__init__(observations)
+        self.started = False
+        self.stopped = False
+
+    def start(self):
+        self.started = True
+
+    def stop(self):
+        self.stopped = True
+
+
+def test_processor_lifecycle_starts_and_stops_detector(tmp_path: Path):
+    processor, _ = processor_for(tmp_path)
+    detector = LifecycleDetector([hand()])
+    processor.detector = detector
+    processor.start()
+    processor.stop()
+    assert detector.started and detector.stopped
