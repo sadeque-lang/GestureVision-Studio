@@ -41,7 +41,11 @@ Build a reliable Windows gesture-controlled camera/reaction app with OBS Virtual
 - PR #28 added a scale-normalized 21-landmark template classifier for custom gestures, with stable tie-breaking and confidence thresholding. It is not an accuracy guarantee; held-out evaluation remains required.
 - PR #31 added an actual GIF decode test that checks frame count, RGBA output and per-frame timing. It also strengthened package verification to assert that runtime, classifier, Windows adapter and media modules are included in the wheel.
 - PR #32 corrected YAML indentation after the first expanded package workflow run failed to parse and created no jobs. The corrected workflow succeeded in [run 53303894163](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163); wheel artifact [18468341274](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163/artifacts/18468341274) and source artifact [18468565618](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894163/artifacts/18468565618) are separate downloads, retained until 2027-04-02.
-- Latest merged Beta CI [run 53303894134](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53303894134) passed 39 tests on both Ubuntu and Windows.
+- PR #34 connected classifier, per-track temporal gates, manual-priority reaction routing and delayed scheduling. Initial test exposed missing eager validation for gate settings; constructor validation was added.
+- PR #35 added RGBA frame compositing with normalized placement and opacity.
+- PR #36 connected the detector contract, engine, local asset catalog, GIF frame timing and compositor into an end-to-end frame processor. Detection can be toggled while the camera/output runtime continues; pending scheduled reactions still play.
+- PR #37 expanded package verification to check that the engine, compositor and processor are present in the wheel.
+- Latest merged Beta CI [run 53305166270](https://github.com/sadeque-lang/GestureVision-Studio/actions/runs/53305166270) passed 52 tests on both Ubuntu and Windows.
 - The clean-room Windows, media, runtime and gesture branches were developed in parallel and merged into `beta`. No legacy app source or user media was copied.
 
 ## What worked
@@ -53,7 +57,9 @@ Build a reliable Windows gesture-controlled camera/reaction app with OBS Virtual
 - Dependency inventory, license texts and corresponding-source archive included in Legacy release.
 - Windows camera and OBS adapter contracts are implemented and covered by CI.
 - A threaded capture-to-output runtime now connects the adapters through a bounded latest-frame buffer.
-- A custom gesture template classifier now extracts normalized 21-landmark features and matches calibrated templates.
+- A custom gesture template classifier extracts normalized 21-landmark features and matches calibrated templates.
+- The gesture reaction engine connects per-hand gates, manual priority and delay scheduling.
+- The compositor and frame processor connect decoded assets and GIF timing to RGB24 camera output.
 - Asset catalog validates local paths and supported image formats; optional decoder preserves animation timing.
 - Package workflow separates wheel and source downloads rather than bundling them into one Actions artifact.
 
